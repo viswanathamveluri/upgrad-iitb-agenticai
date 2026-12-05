@@ -1,0 +1,7 @@
+Metric,Baseline,Solution V1 (Naive RAG),Relative Change (%)
+Format Adherence (%),100.0,100.0,0.0
+ROUGE-1 (SOP-Grounded),0.1164,0.1543,32.6
+ROUGE-L (SOP-Grounded),0.0754,0.1064,41.17
+BLEU (SOP-Grounded),0.0046,0.0127,174.43
+Output Consistency (%),100.0,100.0,0.0
+Hallucination / Violation Rate (%),91.56,77.49,-15.36

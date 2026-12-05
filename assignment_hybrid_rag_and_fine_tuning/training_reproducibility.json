@@ -1,0 +1,41 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 42,
+  "runtime_mode": "bfloat16 LoRA (Apple Silicon MPS)",
+  "lora_config": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "trainable_params": 2179072,
+  "total_params": 1545893376,
+  "trainable_pct": 0.141,
+  "training_params": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "batch_size": 4,
+    "max_steps": 400,
+    "warmup_steps": 25,
+    "val_every": 25,
+    "patience": 4,
+    "max_grad_norm": 1.0
+  },
+  "results": {
+    "init_val_loss": 1.38809,
+    "best_val_loss": 0.00705,
+    "best_step": 375,
+    "final_step": 400,
+    "early_stopped": false,
+    "total_train_seconds": 273.8
+  },
+  "library_versions": {
+    "torch": "2.15.0",
+    "transformers": "5.26.0",
+    "peft": "0.22.0"
+  }
+}

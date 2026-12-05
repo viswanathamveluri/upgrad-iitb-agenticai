@@ -1,0 +1,24 @@
+# Local virtual environment
+.venv/
+venv/
+
+# Python / Jupyter artifacts
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+.env
+*.env
+
+# Generated large model / vector DB / dataset caches (not required for submission)
+chroma_db/
+tokenized_train/
+tokenized_valid/
+tokenized_test/
+intent_lora/
+intent_lora_best/
+*.bin
+*.safetensors
+*.pkl
+

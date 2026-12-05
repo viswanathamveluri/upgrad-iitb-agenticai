@@ -1,0 +1,28 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "test_query": "Hey, I paid for my order 6 days ago and it STILL hasn't shown up! How long does domestic shipping actually take, and should I just cancel or demand a refund right now?",
+  "ground_truth": "Domestic orders deliver within 3-7 business days and international orders within 10-21 business days. An order is only considered delayed once it passes the upper bound of its quoted window, and carrier scans can lag by up to 24 hours. If the parcel is in transit and late, open a carrier trace and expect an update within 24-48 hours. If there is no movement for more than 5 business days, treat it as potentially lost and offer a replacement shipment or a full refund.",
+  "baseline_output": "Sorry to hear about your delay. Domestic shipping times can vary depending on the destination and carrier used. Typically, orders ship within 2-5 business days after payment is received. If you're concerned about delivery time, you might want to check with your shipping provider directly or contact their customer service for more specific information.\n\nAs for refunds, if there's an issue with your order, contacting customer service as soon as possible would be advisable. They can help resolve any problems promptly and ensure that you receive proper compensation.",
+  "baseline_assessment": {
+    "consistency_rate": 100.0,
+    "rouge1": 0.2697,
+    "rougeL": 0.1348,
+    "policy_checks": {
+      "Mentions 3-7 business day domestic window": false,
+      "Mentions 24-hour carrier scan lag": false,
+      "Mentions carrier trace (24-48h update)": false,
+      "Mentions 5 business days lost-parcel rule": true
+    },
+    "unsupported_timelines": [
+      "2-5 business days"
+    ],
+    "hallucination_or_policy_miss": true
+  },
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chroma_collection": "corporate_sops",
+  "naive_rag_retrieved_doc": "shipping_delays.md",
+  "naive_rag_output": "Hello! Thank you for reaching out. Domestic orders typically deliver within 3-7 business days. Given your order was placed 6 days ago, we would consider this a potential delay. \n\nTo ensure accurate information, please check the latest carrier scan and the warehouse dispatch status. If the parcel is still in transit but delayed, we recommend opening a carrier trace to get an update within 24-48 hours. This will help us understand if there's any issue with the delivery process.\n\nIf the parcel shows no movement for over 5 business days, we might need to treat it as",
+  "hybrid_rag_router_output": "{\"intent\": \"track_order\", \"category\": \"ORDER\"}",
+  "hybrid_rag_retrieved_doc": "order_tracking.md",
+  "hybrid_rag_output": "Hello! Thank you for reaching out. Domestic shipping typically takes around 5-7 business days from the date of shipment. However, please note that this timeline may vary depending on your location and any potential delays caused by customs or other factors.\n\nGiven that your order has been processing for over six days without showing up, we recommend checking the tracking information provided during checkout. This will give you an updated status of your package's journey.\n\nIf you're concerned about the delay, you might want to contact our customer service team directly at [insert contact details here] to discuss further. They can provide more"
+}

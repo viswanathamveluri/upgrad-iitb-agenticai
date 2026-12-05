@@ -1,0 +1,9 @@
+Metric,Baseline,Solution_V1_Naive_RAG,Solution_V2_Hybrid_RAG,V1_vs_Base_%,V2_vs_V1_%,V2_vs_Base_%
+Format Adherence (%),100.0,100.0,99.74,0.0,-0.26,-0.26
+Intent Exact Match (%),,,96.42,,,
+Top-1 SOP Retrieval Accuracy (%),0.0,43.48,97.95,,125.29,
+ROUGE-1 (SOP-Grounded),0.1164,0.1543,0.1845,32.6,19.59,58.57
+ROUGE-L (SOP-Grounded),0.0754,0.1064,0.1283,41.17,20.59,70.24
+BLEU (SOP-Grounded),0.0046,0.0127,0.0204,174.43,60.24,339.74
+Output Consistency (%),100.0,100.0,100.0,0.0,0.0,0.0
+Hallucination / Violation Rate (%),91.56,77.49,65.47,-15.36,-15.51,-28.49
